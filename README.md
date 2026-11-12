@@ -1,0 +1,53 @@
+# Skill Synapse pour Vue.js
+
+Skill au format [Agent Skills](https://agentskills.io/specification) pour créer et modifier des interfaces Vue.js avec `@cnamts/synapse`. Le même contenu `SKILL.md` est utilisable avec Claude Code et GitHub Copilot dans VS Code.
+
+## Installation du skill
+
+Copiez le dossier de ce skill sous le répertoire de skills du client :
+
+- **GitHub Copilot dans VS Code** : `.agents/skills/synapse-skill/`
+- **Claude Code** : `.claude/skills/synapse-skill/`
+
+Le dossier installé doit contenir `SKILL.md`. Dans VS Code, vous pouvez ensuite vérifier sa découverte avec `/skills`. Claude Code charge les skills de projet depuis `.claude/skills/`.
+
+## Connexion au MCP Storybook Synapse
+
+Le skill attend un serveur MCP nommé `synapse-storybook`. L’endpoint distant de production documenté par le projet est :
+
+`https://66ab962f47d1fd65c7852d10-phmncxkker.chromatic.com/mcp`
+
+### VS Code avec GitHub Copilot
+
+Ajoutez cette entrée à `.vscode/mcp.json` (ou fusionnez-la avec la configuration existante) :
+
+```json
+{
+  "servers": {
+    "synapse-storybook": {
+      "type": "http",
+      "url": "https://66ab962f47d1fd65c7852d10-phmncxkker.chromatic.com/mcp"
+    }
+  }
+}
+```
+
+Enregistrez le fichier, démarrez le serveur MCP si VS Code le demande, puis autorisez ses outils dans la conversation Copilot.
+
+### Claude Code
+
+Depuis la racine du projet, exécutez :
+
+```sh
+claude mcp add --transport http --scope project synapse-storybook https://66ab962f47d1fd65c7852d10-phmncxkker.chromatic.com/mcp
+```
+
+### Storybook local
+
+Si le dépôt Synapse tourne localement via `pnpm storybook`, le MCP est disponible par défaut sur `http://localhost:6006/mcp`. Configurez cette URL comme serveur `synapse-storybook` dans le client concerné à la place de l’endpoint distant.
+
+## Références
+
+- [Guide Synapse : utiliser le MCP](https://deploy-preview-2755--synapse-dev.netlify.app/?path=/docs/guide-du-dev-assistants-ia-utiliser-synapse-avec-le-mcp--docs)
+- [PR 2755 : ajout du serveur MCP à la documentation Storybook](https://github.com/assurance-maladie-digital/design-system-v3/pull/2755)
+- [Agent Skills : spécification](https://agentskills.io/specification)
