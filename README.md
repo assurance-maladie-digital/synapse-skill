@@ -1,10 +1,8 @@
-# Skill Synapse pour Figma et Vue.js
+# Skill Synapse vuejs
 
-Skill au format [Agent Skills](https://agentskills.io/specification) pour concevoir des maquettes Figma et créer ou modifier des interfaces Vue.js avec `@cnamts/synapse`. Le même contenu `SKILL.md` est utilisable avec Claude Code et GitHub Copilot dans VS Code.
+Skill au format [Agent Skills](https://agentskills.io/specification) pour créer ou modifier des interfaces Vue.js avec `@cnamts/synapse`. Le même contenu `SKILL.md` est utilisable avec Claude Code et GitHub Copilot dans VS Code.
 
-Pour le code, le skill privilégie Synapse. Vuetify, sur lequel Synapse s’appuie, n’est qu’un fallback si aucun composant Synapse ne convient et si l’API Vuetify correspond aux dépendances réellement disponibles dans le projet. Context7 peut aider à consulter sa documentation lorsqu’il est disponible, mais n’est pas requis.
-
-Pour Figma, les références de conception sont dans `references/design-guidelines/`. Elles décrivent Synapse v1.2.1 et ne remplacent pas la documentation MCP ni les types du package pour le développement Vue.
+Le skill privilégie d'abord Synapse. Vuetify, sur lequel Synapse s’appuie, n’est qu’un fallback si aucun composant Synapse.
 
 ## Installation du skill
 
